@@ -1,0 +1,31 @@
+server:
+  port: ${OMNI_PORT:8080}
+
+spring:
+  application:
+    name: omni
+  jackson:
+    default-property-inclusion: non_null
+  datasource:
+    url: ${OMNI_DATASOURCE_URL:jdbc:mysql://${OMNI_MYSQL_HOST:127.0.0.1}:${OMNI_MYSQL_PORT:3306}/${OMNI_MYSQL_DATABASE:omni}?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC}
+    username: ${OMNI_MYSQL_USER:omni}
+    password: ${OMNI_MYSQL_PASSWORD:omni}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    banner: false
+
+omni:
+  root-dir: ${OMNI_ROOT_DIR:${user.dir}}
+  allow-writes: ${OMNI_ALLOW_WRITES:false}
+  max-iterations: ${OMNI_MAX_ITERATIONS:8}
+  glm:
+    base-url: ${OMNI_GLM_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
+    api-key: ${OMNI_GLM_API_KEY:}
+    model: ${OMNI_GLM_MODEL:glm-5.1}
+    timeout: ${OMNI_GLM_TIMEOUT:60s}

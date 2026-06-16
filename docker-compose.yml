@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: omni-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${OMNI_MYSQL_DATABASE:-omni}
+      MYSQL_USER: ${OMNI_MYSQL_USER:-omni}
+      MYSQL_PASSWORD: ${OMNI_MYSQL_PASSWORD:-omni}
+      MYSQL_ROOT_PASSWORD: ${OMNI_MYSQL_ROOT_PASSWORD:-omni-root}
+      TZ: ${TZ:-Asia/Shanghai}
+    ports:
+      - "${OMNI_MYSQL_PORT:-3306}:3306"
+    volumes:
+      - omni-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  omni-mysql-data:
